@@ -11,10 +11,7 @@ export interface ConversionHistory {
 }
 
 export interface CurrencyData {
-  [key: string]: {
-    code: string;
-    value: number;
-  };
+  [key: string]: number;
 }
 
 export interface ApiResponse {

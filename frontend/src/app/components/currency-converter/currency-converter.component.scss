@@ -255,6 +255,13 @@ mat-divider {
   }
 }
 
+.btn-convert-text{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: .5rem;
+}
+
 // Mobile Responsive Styles
 @media (max-width: 768px) {
   .converter-container {

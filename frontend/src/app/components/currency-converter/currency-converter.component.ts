@@ -151,10 +151,10 @@ export class CurrencyConverterComponent implements OnInit {
       // Historical data format
       const dateKey = Object.keys(data)[0];
       const rates = (data as { [date: string]: CurrencyData })[dateKey];
-      return rates[this.toCurrency()].value;
+      return rates[this.toCurrency()];
     } else {
       // Latest data format
-      return (data as CurrencyData)[this.toCurrency()].value;
+      return (data as CurrencyData)[this.toCurrency()];
     }
   }
 

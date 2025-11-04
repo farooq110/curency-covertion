@@ -6,37 +6,42 @@
         Currency Converter
       </mat-card-title>
     </mat-card-header>
-    
+
     <mat-card-content>
       <!-- Historical Date Picker -->
       <div class="date-section">
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Select Historical Date (Optional)</mat-label>
-          <input 
-            matInput 
+          <input
+            matInput
             [matDatepicker]="picker"
             [max]="maxDate()"
             [value]="selectedDate()"
             (dateChange)="onDateChange($event.value)"
-            placeholder="Leave empty for latest rates">
-          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            placeholder="Leave empty for latest rates"
+          />
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
           @if (selectedDate()) {
-            <button 
-              mat-icon-button 
-              matSuffix 
-              (click)="clearDate()"
-              type="button"
-              class="clear-date-btn">
-              <mat-icon>close</mat-icon>
-            </button>
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="clearDate()"
+            type="button"
+            class="clear-date-btn"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
           }
         </mat-form-field>
         @if (isHistoricalMode()) {
-          <div class="historical-badge">
-            <mat-icon>history</mat-icon>
-            <span>Using historical rates</span>
-          </div>
+        <div class="historical-badge">
+          <mat-icon>history</mat-icon>
+          <span>Using historical rates</span>
+        </div>
         }
       </div>
 
@@ -45,26 +50,28 @@
       <!-- Amount Input -->
       <mat-form-field appearance="outline" class="full-width amount-field">
         <mat-label>Amount</mat-label>
-        <input 
-          matInput 
+        <input
+          matInput
           type="text"
           appNumberOnly
           [(ngModel)]="amount"
           placeholder="Enter amount"
-          (input)="amount.set(+$any($event.target).value)">
+          (input)="amount.set(+$any($event.target).value)"
+        />
         <mat-icon matPrefix>payments</mat-icon>
       </mat-form-field>
 
       <!-- From Currency -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>From</mat-label>
-        <mat-select 
+        <mat-select
           [(ngModel)]="fromCurrency"
-          (ngModelChange)="fromCurrency.set($event)">
+          (ngModelChange)="fromCurrency.set($event)"
+        >
           @for (currency of currencies(); track currency.code) {
-            <mat-option [value]="currency.code">
-              {{ currency.name }}
-            </mat-option>
+          <mat-option [value]="currency.code">
+            {{ currency.name }}
+          </mat-option>
           }
         </mat-select>
         <mat-icon matPrefix>flag</mat-icon>
@@ -72,11 +79,12 @@
 
       <!-- Swap Button -->
       <div class="swap-button-container">
-        <button 
-          mat-mini-fab 
-          color="primary" 
+        <button
+          mat-mini-fab
+          color="primary"
           (click)="swapCurrencies()"
-          [disabled]="loading()">
+          [disabled]="loading()"
+        >
           <mat-icon>swap_vert</mat-icon>
         </button>
       </div>
@@ -84,45 +92,51 @@
       <!-- To Currency -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>To</mat-label>
-        <mat-select 
+        <mat-select
           [(ngModel)]="toCurrency"
-          (ngModelChange)="toCurrency.set($event)">
+          (ngModelChange)="toCurrency.set($event)"
+        >
           @for (currency of currencies(); track currency.code) {
-            <mat-option [value]="currency.code">
-              {{ currency.name }}
-            </mat-option>
+          <mat-option [value]="currency.code">
+            {{ currency.name }}
+          </mat-option>
           }
         </mat-select>
         <mat-icon matPrefix>flag</mat-icon>
       </mat-form-field>
 
       <!-- Convert Button -->
-      <button 
-        mat-raised-button 
-        color="primary" 
+      <button
+        mat-raised-button
+        color="primary"
         class="convert-button"
         (click)="convert()"
-        [disabled]="!canConvert() || loading()">
+        [disabled]="!canConvert() || loading()"
+      >
         @if (loading()) {
-          <mat-spinner diameter="20" class="button-spinner"></mat-spinner>
-          <span>Converting...</span>
+        <mat-spinner diameter="20" class="button-spinner"></mat-spinner>
+        <span>Converting...</span>
         } @else {
+        <ng-container class="btn-convert-text">
           <mat-icon>calculate</mat-icon>
           <span>Convert</span>
+        </ng-container>
         }
       </button>
 
       <!-- Result Display -->
       @if (result() !== null && !loading()) {
-        <mat-card class="result-card">
-          <div class="result-content">
-            <div class="result-label">Result</div>
-            <div class="result-amount">
-              {{ amount() }} {{ fromCurrency() }} = 
-              <strong>{{ result() | number:'1.2-2' }} {{ toCurrency() }}</strong>
-            </div>
+      <mat-card class="result-card">
+        <div class="result-content">
+          <div class="result-label">Result</div>
+          <div class="result-amount">
+            {{ amount() }} {{ fromCurrency() }} =
+            <strong
+              >{{ result() | number : "1.2-2" }} {{ toCurrency() }}</strong
+            >
           </div>
-        </mat-card>
+        </div>
+      </mat-card>
       }
     </mat-card-content>
   </mat-card>
@@ -135,44 +149,47 @@
         Conversion History
       </mat-card-title>
       @if (conversionHistory().length > 0) {
-        <button 
-          mat-icon-button 
-          (click)="clearHistory()"
-          class="clear-history-btn">
-          <mat-icon>delete</mat-icon>
-        </button>
+      <button
+        mat-icon-button
+        (click)="clearHistory()"
+        class="clear-history-btn"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
       }
     </mat-card-header>
 
     <mat-card-content>
       @if (conversionHistory().length === 0) {
-        <div class="empty-history">
-          <mat-icon>history_toggle_off</mat-icon>
-          <p>No conversion history yet</p>
-        </div>
+      <div class="empty-history">
+        <mat-icon>history_toggle_off</mat-icon>
+        <p>No conversion history yet</p>
+      </div>
       } @else {
-        <div class="history-list">
-          @for (item of conversionHistory(); track item.id) {
-            <div class="history-item">
-              <div class="history-main">
-                <div class="history-conversion">
-                  <span class="amount">{{ item.amount | number:'1.2-2' }}</span>
-                  <span class="currency">{{ item.fromCurrency }}</span>
-                  <mat-icon class="arrow">arrow_forward</mat-icon>
-                  <span class="amount">{{ item.result | number:'1.2-2' }}</span>
-                  <span class="currency">{{ item.toCurrency }}</span>
-                </div>
-                @if (item.isHistorical) {
-                  <mat-icon class="historical-icon" matTooltip="Historical conversion">history</mat-icon>
-                }
-              </div>
-              <div class="history-details">
-                <span class="rate">Rate: {{ item.rate | number:'1.4-4' }}</span>
-                <span class="date">{{ formatDateTime(item.timestamp) }}</span>
-              </div>
+      <div class="history-list">
+        @for (item of conversionHistory(); track item.id) {
+        <div class="history-item">
+          <div class="history-main">
+            <div class="history-conversion">
+              <span class="amount">{{ item.amount | number : "1.2-2" }}</span>
+              <span class="currency">{{ item.fromCurrency }}</span>
+              <mat-icon class="arrow">arrow_forward</mat-icon>
+              <span class="amount">{{ item.result | number : "1.2-2" }}</span>
+              <span class="currency">{{ item.toCurrency }}</span>
             </div>
-          }
+            @if (item.isHistorical) {
+            <mat-icon class="historical-icon" matTooltip="Historical conversion"
+              >history</mat-icon
+            >
+            }
+          </div>
+          <div class="history-details">
+            <span class="rate">Rate: {{ item.rate | number : "1.4-4" }}</span>
+            <span class="date">{{ formatDateTime(item.timestamp) }}</span>
+          </div>
         </div>
+        }
+      </div>
       }
     </mat-card-content>
   </mat-card>
